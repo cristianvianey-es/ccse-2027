@@ -11,6 +11,69 @@ const STORAGE_KEYS = {
   THEME: 'ccse2027_theme_v1',
 };
 
+const IDB_NAME = 'ccse2027_device_storage';
+const IDB_STORE = 'snapshots';
+
+function openMirrorDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('no idb'));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function mirrorStateToIDB() {
+  try {
+    const db = await openMirrorDB();
+    const snapshot = buildBackupPayload();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(snapshot, 'latest');
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch {}
+}
+
+async function restoreFromIDBIfNeeded() {
+  try {
+    const hasLocal = Boolean(localStorage.getItem(STORAGE_KEYS.SRS) || localStorage.getItem(STORAGE_KEYS.HISTORY));
+    if (hasLocal) {
+      mirrorStateToIDB();
+      return;
+    }
+    const db = await openMirrorDB();
+    const snapshot = await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get('latest');
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+    db.close();
+    if (snapshot && snapshot.srs) {
+      applyBackupPayload(snapshot, false);
+      renderHome();
+    }
+  } catch {}
+}
+
+async function requestPersistentStorage() {
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      const already = await navigator.storage.persisted();
+      if (!already) await navigator.storage.persist();
+    }
+  } catch {}
+}
+
 const QUESTION_MAP = new Map(QUESTIONS.map((q) => [q.id, q]));
 
 // ==================== APP STATE ====================
@@ -96,6 +159,7 @@ function loadSettings() {
 
 function saveSettings(settings) {
   localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+  mirrorStateToIDB();
 }
 
 function loadSRS() {
@@ -125,6 +189,7 @@ function loadSRS() {
 
 function saveSRS(srs) {
   localStorage.setItem(STORAGE_KEYS.SRS, JSON.stringify(srs));
+  mirrorStateToIDB();
 }
 
 function getItemSRS(srs, qId) {
@@ -239,6 +304,7 @@ function bumpDailyCount(delta = 1) {
   }
   d.todayCount += delta;
   localStorage.setItem(STORAGE_KEYS.DAILY, JSON.stringify(d));
+  mirrorStateToIDB();
 }
 
 function getEffectiveDaily() {
@@ -259,6 +325,7 @@ function loadHistory() {
 
 function saveHistory(history) {
   localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history.slice(0, 20)));
+  mirrorStateToIDB();
 }
 
 function loadSavedPractice() {
@@ -1379,17 +1446,75 @@ function openSettingsModal() {
   $('backup-import-box').classList.add('hidden');
   $('backup-msg').classList.add('hidden');
   $('modal-settings').classList.remove('hidden');
+
+  if (navigator.storage && navigator.storage.persisted) {
+    navigator.storage.persisted().then((persisted) => {
+      $('storage-status-text').textContent = persisted
+        ? '✓ Almacenamiento persistente protegido en este celular (localStorage + IndexedDB).'
+        : '✓ Progreso guardado localmente en este celular (localStorage + IndexedDB).';
+    }).catch(() => {});
+  }
 }
 
-function exportBackupCode() {
-  const payload = {
+function buildBackupPayload() {
+  return {
+    app: 'CCSE-2027',
     v: 2,
+    exportedAt: new Date().toISOString(),
     srs: loadSRS(),
     history: loadHistory(),
     settings: loadSettings(),
     daily: loadDaily(),
   };
-  const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+}
+
+function applyBackupPayload(parsed, syncMirror = true) {
+  if (!parsed || !parsed.srs) throw new Error('invalid');
+  localStorage.setItem(STORAGE_KEYS.SRS, JSON.stringify(parsed.srs));
+  if (parsed.history) localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(parsed.history.slice(0, 20)));
+  if (parsed.settings) localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(parsed.settings));
+  if (parsed.daily) localStorage.setItem(STORAGE_KEYS.DAILY, JSON.stringify(parsed.daily));
+  if (syncMirror) mirrorStateToIDB();
+}
+
+function downloadBackupFile() {
+  const payload = buildBackupPayload();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ccse-2027-progreso-${todayKey()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const msg = $('backup-msg');
+  msg.classList.remove('hidden');
+  msg.textContent = `✓ Archivo ccse-2027-progreso-${todayKey()}.json guardado en tu celular.`;
+}
+
+function handleUploadBackupFile(file) {
+  if (!file) return;
+  const msg = $('backup-msg');
+  msg.classList.remove('hidden');
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || ''));
+      applyBackupPayload(parsed, true);
+      msg.textContent = '✓ Progreso restaurado correctamente desde el archivo.';
+      renderHome();
+      renderStudyTab();
+      renderExamTab();
+    } catch {
+      msg.textContent = '✕ El archivo seleccionado no es un respaldo válido de CCSE 2027.';
+    }
+  };
+  reader.readAsText(file);
+}
+
+function exportBackupCode() {
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(buildBackupPayload()))));
   const msg = $('backup-msg');
   msg.classList.remove('hidden');
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1414,11 +1539,7 @@ function applyBackupCode() {
   msg.classList.remove('hidden');
   try {
     const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
-    if (!parsed || !parsed.srs) throw new Error('invalid');
-    saveSRS(parsed.srs);
-    if (parsed.history) saveHistory(parsed.history);
-    if (parsed.settings) saveSettings(parsed.settings);
-    if (parsed.daily) localStorage.setItem(STORAGE_KEYS.DAILY, JSON.stringify(parsed.daily));
+    applyBackupPayload(parsed, true);
     msg.textContent = '✓ Progreso restaurado con éxito.';
     renderHome();
     renderStudyTab();
@@ -1681,6 +1802,12 @@ function wireEvents() {
   $('set-exam-date').addEventListener('change', (e) => { const s = loadSettings(); s.examDate = e.target.value; saveSettings(s); renderHome(); });
   $('set-daily-goal').addEventListener('change', (e) => { const s = loadSettings(); s.dailyGoal = Number(e.target.value); saveSettings(s); renderHome(); });
 
+  $('btn-download-backup').addEventListener('click', downloadBackupFile);
+  $('btn-upload-backup').addEventListener('click', () => $('backup-file-input').click());
+  $('backup-file-input').addEventListener('change', (e) => {
+    handleUploadBackupFile(e.target.files?.[0]);
+    e.target.value = '';
+  });
   $('btn-export-backup').addEventListener('click', exportBackupCode);
   $('btn-import-backup').addEventListener('click', () => {
     $('backup-import-box').classList.toggle('hidden');
@@ -1698,6 +1825,11 @@ function wireEvents() {
         Object.values(STORAGE_KEYS).forEach((k) => {
           if (k !== STORAGE_KEYS.THEME) localStorage.removeItem(k);
         });
+        openMirrorDB().then((db) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).clear();
+          db.close();
+        }).catch(() => {});
         goHome();
       }
     );
@@ -1749,3 +1881,5 @@ initTheme();
 setupPWA();
 wireEvents();
 renderHome();
+requestPersistentStorage();
+restoreFromIDBIfNeeded();

@@ -705,11 +705,16 @@
         <div class="setting-divider"></div>
 
         <div class="setting-field">
-          <strong>💾 Copia de seguridad de progreso</strong>
-          <span class="muted small-txt">Exporta tu progreso para pasarlo a otro móvil o navegador.</span>
+          <strong>💾 Progreso guardado en este celular</strong>
+          <span id="storage-status-text" class="muted small-txt">Tu progreso se guarda automáticamente en el dispositivo (localStorage + IndexedDB).</span>
           <div class="backup-actions">
-            <button id="btn-export-backup" class="btn btn-outline btn-sm">📤 Copiar código</button>
-            <button id="btn-import-backup" class="btn btn-outline btn-sm">📥 Restaurar código</button>
+            <button id="btn-download-backup" class="btn btn-outline btn-sm">📥 Guardar archivo .json</button>
+            <button id="btn-upload-backup" class="btn btn-outline btn-sm">📂 Cargar archivo .json</button>
+            <input type="file" id="backup-file-input" accept="application/json,.json" class="hidden" />
+          </div>
+          <div class="backup-actions">
+            <button id="btn-export-backup" class="btn btn-outline btn-sm">📋 Copiar código</button>
+            <button id="btn-import-backup" class="btn btn-outline btn-sm">🔑 Pegar código</button>
           </div>
           <div id="backup-import-box" class="hidden" style="margin-top:8px;">
             <textarea id="backup-textarea" class="text-input" rows="3" placeholder="Pega aquí tu código de respaldo..."></textarea>
