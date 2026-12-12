@@ -92,6 +92,14 @@ html, body {
 .hidden { display: none !important; }
 .small-txt { font-size: 0.78rem; }
 
+/* Never show install prompts when running as an installed PWA */
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+  #install-banner,
+  #btn-ios-install-help {
+    display: none !important;
+  }
+}
+
 /* Fluent Color SVG Icons */
 .fi {
   width: 18px;

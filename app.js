@@ -1536,11 +1536,26 @@ function hideInstallUI() {
 
 function setupPWA() {
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
+      reg.update().catch(() => {});
+    }).catch(() => {});
   }
 
-  if (isAppInstalled()) {
+  const installed = isAppInstalled();
+  if (installed) {
     hideInstallUI();
+  } else {
+    // Only show manual iOS install guide button on iOS browsers (Android uses native beforeinstallprompt)
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (isIOS) {
+      $('btn-ios-install-help').classList.remove('hidden');
+    }
   }
 
   window.addEventListener('beforeinstallprompt', (e) => {
