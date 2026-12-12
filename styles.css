@@ -92,6 +92,26 @@ html, body {
 .hidden { display: none !important; }
 .small-txt { font-size: 0.78rem; }
 
+/* Fluent Color SVG Icons */
+.fi {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: -3px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.fi-sm { width: 15px; height: 15px; vertical-align: -2px; }
+.fi-md { width: 22px; height: 22px; vertical-align: -4px; }
+.fi-lg { width: 30px; height: 30px; vertical-align: middle; }
+.inline-ico { display: inline-flex; align-items: center; gap: 6px; }
+
+.tool-btn .fi-muted { filter: grayscale(1) opacity(0.5); transition: filter 150ms ease, transform 150ms ease; }
+.tool-btn.active-star .fi-muted,
+.tool-btn.active-flag .fi-muted { filter: none; transform: scale(1.08); }
+.tab-btn .fi { filter: grayscale(0.55) opacity(0.75); transition: filter 150ms ease, transform 150ms ease; }
+.tab-btn.active .fi { filter: none; transform: scale(1.08); }
+
 .app-shell {
   max-width: 560px;
   min-height: 100dvh;
@@ -832,11 +852,13 @@ html, body {
 .sheet-cell.is-ok { background: var(--success); border-color: var(--success); color: #fff; }
 .sheet-cell.is-bad { background: var(--danger); border-color: var(--danger); color: #fff; }
 .sheet-cell.flagged::after {
-  content: '🚩';
+  content: '';
   position: absolute;
   top: -5px;
-  right: -4px;
-  font-size: 0.72rem;
+  right: -5px;
+  width: 16px;
+  height: 16px;
+  background: url('./assets/fluent/flag.svg') center / contain no-repeat;
 }
 
 .sheet-legend { display: flex; justify-content: center; gap: 14px; font-size: 0.76rem; color: var(--text-muted); }

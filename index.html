@@ -28,7 +28,9 @@
             <h1>CCSE 2027</h1>
             <p class="subtitle">Instituto Cervantes · 300 preguntas + explicaciones</p>
           </div>
-          <button id="btn-open-settings" class="icon-btn" aria-label="Ajustes" title="Ajustes">⚙️</button>
+          <button id="btn-open-settings" class="icon-btn" aria-label="Ajustes" title="Ajustes">
+            <img src="./assets/fluent/settings.svg" class="fi fi-md" alt="" aria-hidden="true" />
+          </button>
         </div>
 
         <div id="install-banner" class="install-banner hidden">
@@ -76,13 +78,16 @@
             <div class="daily-goal-box">
               <div class="daily-top">
                 <span id="daily-goal-label">Meta de hoy: <strong>0 / 20</strong></span>
-                <span id="streak-pill" class="streak-pill">🔥 0 días</span>
+                <span id="streak-pill" class="streak-pill inline-ico">
+                  <img src="./assets/fluent/ribbon-star.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+                  <span id="streak-text">0 días</span>
+                </span>
               </div>
               <div class="mini-bar"><div id="daily-goal-fill" class="mini-bar-fill"></div></div>
             </div>
 
             <button id="btn-exam-date-chip" class="date-chip">
-              <span>📅</span>
+              <img src="./assets/fluent/calendar.svg" class="fi fi-sm" alt="" aria-hidden="true" />
               <span id="exam-date-text">Fijar fecha de tu examen CCSE</span>
             </button>
           </div>
@@ -107,7 +112,9 @@
         <!-- Primary Action Cards -->
         <div class="mode-cards">
           <button id="btn-home-smart" class="mode-card mode-smart">
-            <div class="mode-icon" aria-hidden="true">🧠</div>
+            <div class="mode-icon" aria-hidden="true">
+              <img src="./assets/fluent/book-open-lightbulb.svg" class="fi fi-lg" alt="" />
+            </div>
             <div class="mode-body">
               <div class="mode-title-row">
                 <h3>Repaso Inteligente</h3>
@@ -119,25 +126,29 @@
           </button>
 
           <button id="btn-home-exam" class="mode-card mode-exam">
-            <div class="mode-icon" aria-hidden="true">⏱️</div>
+            <div class="mode-icon" aria-hidden="true">
+              <img src="./assets/fluent/clock-alarm.svg" class="fi fi-lg" alt="" />
+            </div>
             <div class="mode-body">
               <div class="mode-title-row">
                 <h3>Simular Examen Oficial</h3>
                 <span class="pill pill-crimson">25 preg. · 45 min</span>
               </div>
-              <p>Estructura exacta del Instituto Cervantes con hoja 1–25, banderas 🚩 y nota APTO/NO APTO.</p>
+              <p>Estructura exacta del Instituto Cervantes con hoja 1–25, banderas de duda y nota APTO/NO APTO.</p>
             </div>
             <span class="mode-arrow" aria-hidden="true">›</span>
           </button>
 
           <button id="btn-home-practice" class="mode-card mode-practice">
-            <div class="mode-icon" aria-hidden="true">📚</div>
+            <div class="mode-icon" aria-hidden="true">
+              <img src="./assets/fluent/book-star.svg" class="fi fi-lg" alt="" />
+            </div>
             <div class="mode-body">
               <div class="mode-title-row">
                 <h3>Practicar las 300</h3>
                 <span class="pill pill-warm">Temario 2027</span>
               </div>
-              <p>Todas las preguntas, por tarea, favoritas ⭐, falladas o modo Flashcards rápidas.</p>
+              <p>Todas las preguntas, por tarea, favoritas, falladas o modo Flashcards rápidas.</p>
             </div>
             <span class="mode-arrow" aria-hidden="true">›</span>
           </button>
@@ -146,10 +157,12 @@
         <!-- Quick Shortcuts Row (Failed & Starred) -->
         <div class="shortcuts-row">
           <button id="btn-quick-failed" class="shortcut-pill danger hidden">
-            <span>❌ Falladas (<strong id="home-failed-count">0</strong>)</span>
+            <img src="./assets/fluent/dismiss-circle.svg" class="fi" alt="" aria-hidden="true" />
+            <span>Falladas (<strong id="home-failed-count">0</strong>)</span>
           </button>
           <button id="btn-quick-starred" class="shortcut-pill gold hidden">
-            <span>⭐ Favoritas (<strong id="home-starred-count">0</strong>)</span>
+            <img src="./assets/fluent/star.svg" class="fi" alt="" aria-hidden="true" />
+            <span>Favoritas (<strong id="home-starred-count">0</strong>)</span>
           </button>
         </div>
 
@@ -165,8 +178,14 @@
         <!-- Install & Source -->
         <section class="card-section compact-info">
           <div class="info-actions">
-            <button id="btn-ios-install-help" class="btn btn-outline btn-sm">📲 Instalar en móvil</button>
-            <button id="btn-open-guide-from-home" class="btn btn-outline btn-sm">📋 Chuletas 2027</button>
+            <button id="btn-ios-install-help" class="btn btn-outline btn-sm">
+              <img src="./assets/fluent/phone.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Instalar en móvil
+            </button>
+            <button id="btn-open-guide-from-home" class="btn btn-outline btn-sm">
+              <img src="./assets/fluent/clipboard-task.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Chuletas 2027
+            </button>
           </div>
           <p class="source-note">
             Banco y explicaciones basados en el <a href="https://cervantes.org/sites/public/produccion/files/2026-12/Manual_CCSE_2027.pdf" target="_blank" rel="noopener noreferrer">Manual CCSE 2027 del Instituto Cervantes</a>. 100% gratis y sin conexión.
@@ -182,7 +201,9 @@
           <h2>Estudio y Práctica</h2>
           <span class="top-bar-sub">300 preguntas oficiales · Manual 2027</span>
         </div>
-        <button class="icon-btn open-settings-btn" aria-label="Ajustes">⚙️</button>
+        <button class="icon-btn open-settings-btn" aria-label="Ajustes">
+          <img src="./assets/fluent/settings.svg" class="fi fi-md" alt="" aria-hidden="true" />
+        </button>
       </header>
 
       <main class="page-main">
@@ -191,23 +212,41 @@
           <div class="fc-banner-head">
             <div>
               <span class="pill pill-indigo">Repaso exprés</span>
-              <h3>🃏 Modo Flashcards</h3>
-              <p>Voltea tarjetas rápidamente para memorizar pregunta + respuesta + explicación.</p>
+              <h3 class="inline-ico" style="margin-top:6px;">
+                <img src="./assets/fluent/slide-text-sparkle.svg" class="fi fi-md" alt="" aria-hidden="true" />
+                Modo Flashcards
+              </h3>
+              <p>Voltea tarjetas rápidamente para memorizar pregunta, respuesta oficial y explicación.</p>
             </div>
           </div>
           <div class="fc-quick-btns">
-            <button class="btn btn-primary btn-sm" data-fc-scope="smart">🧠 Inteligentes</button>
+            <button class="btn btn-primary btn-sm" data-fc-scope="smart">
+              <img src="./assets/fluent/book-open-lightbulb.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Inteligentes
+            </button>
             <button class="btn btn-outline btn-sm" data-fc-scope="all">Todas (300)</button>
-            <button class="btn btn-outline btn-sm" data-fc-scope="failed" id="btn-fc-failed">❌ Falladas</button>
-            <button class="btn btn-outline btn-sm" data-fc-scope="starred" id="btn-fc-starred">⭐ Favoritas</button>
+            <button class="btn btn-outline btn-sm" data-fc-scope="failed" id="btn-fc-failed">
+              <img src="./assets/fluent/dismiss-circle.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Falladas
+            </button>
+            <button class="btn btn-outline btn-sm" data-fc-scope="starred" id="btn-fc-starred">
+              <img src="./assets/fluent/star.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Favoritas
+            </button>
           </div>
         </div>
 
         <div class="setup-block">
           <label class="setup-label">Orden al practicar</label>
           <div class="segmented" role="group" aria-label="Orden">
-            <button id="opt-order-random" class="seg-btn active" data-order="random">🔀 Aleatorio</button>
-            <button id="opt-order-seq" class="seg-btn" data-order="sequential">🔢 En orden</button>
+            <button id="opt-order-random" class="seg-btn active inline-ico" style="justify-content:center;" data-order="random">
+              <img src="./assets/fluent/arrow-sync.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Aleatorio
+            </button>
+            <button id="opt-order-seq" class="seg-btn inline-ico" style="justify-content:center;" data-order="sequential">
+              <img src="./assets/fluent/number-symbol-square.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              En orden
+            </button>
           </div>
         </div>
 
@@ -215,40 +254,45 @@
           <label class="setup-label">Modos de práctica</label>
           <div class="practice-options">
             <button class="choice-card accent-indigo" data-practice-scope="smart">
+              <img src="./assets/fluent/book-open-lightbulb.svg" class="fi fi-md" alt="" aria-hidden="true" />
               <div class="choice-main">
-                <strong>🧠 Repaso Inteligente (15 preguntas)</strong>
-                <span>Repetición espaciada: fallos + vencidas + nuevas</span>
+                <strong>Repaso Inteligente (15 preguntas)</strong>
+                <span>Repetición espaciada: fallos, vencidas y nuevas</span>
               </div>
               <span class="choice-badge badge-indigo">SRS</span>
             </button>
 
             <button class="choice-card" data-practice-scope="all">
+              <img src="./assets/fluent/book-star.svg" class="fi fi-md" alt="" aria-hidden="true" />
               <div class="choice-main">
-                <strong>📚 Todas las preguntas (300)</strong>
+                <strong>Todas las preguntas (300)</strong>
                 <span>Banco completo del Manual CCSE 2027</span>
               </div>
               <span class="choice-badge">300</span>
             </button>
 
             <button class="choice-card" data-practice-scope="unmastered">
+              <img src="./assets/fluent/history.svg" class="fi fi-md" alt="" aria-hidden="true" />
               <div class="choice-main">
-                <strong>⏳ Pendientes / No dominadas</strong>
+                <strong>Pendientes / No dominadas</strong>
                 <span>Solo las que aún no has acertado</span>
               </div>
               <span class="choice-badge" id="badge-unmastered">300</span>
             </button>
 
             <button class="choice-card" data-practice-scope="failed" id="choice-failed">
+              <img src="./assets/fluent/dismiss-circle.svg" class="fi fi-md" alt="" aria-hidden="true" />
               <div class="choice-main">
-                <strong>❌ Solo preguntas falladas</strong>
+                <strong>Solo preguntas falladas</strong>
                 <span>Concéntrate en tus errores recientes</span>
               </div>
               <span class="choice-badge badge-danger" id="badge-failed">0</span>
             </button>
 
             <button class="choice-card" data-practice-scope="starred" id="choice-starred">
+              <img src="./assets/fluent/star.svg" class="fi fi-md" alt="" aria-hidden="true" />
               <div class="choice-main">
-                <strong>⭐ Preguntas favoritas</strong>
+                <strong>Preguntas favoritas</strong>
                 <span>Las preguntas que marcaste con estrella</span>
               </div>
               <span class="choice-badge badge-gold" id="badge-starred">0</span>
@@ -270,7 +314,9 @@
           <h2>Simulador Oficial</h2>
           <span class="top-bar-sub">Condiciones exactas CCSE 2027</span>
         </div>
-        <button class="icon-btn open-settings-btn" aria-label="Ajustes">⚙️</button>
+        <button class="icon-btn open-settings-btn" aria-label="Ajustes">
+          <img src="./assets/fluent/settings.svg" class="fi fi-md" alt="" aria-hidden="true" />
+        </button>
       </header>
 
       <main class="page-main">
@@ -306,7 +352,10 @@
           <div class="toggle-cards">
             <button id="exam-feedback-instant" class="toggle-card active" data-feedback="instant">
               <div class="toggle-card-head">
-                <strong>✅ Corrección al instante</strong>
+                <strong class="inline-ico">
+                  <img src="./assets/fluent/checkmark-circle.svg" class="fi" alt="" aria-hidden="true" />
+                  Corrección al instante
+                </strong>
                 <span class="radio-dot"></span>
               </div>
               <p>Al responder te dice al momento si acertaste, muestra la explicación oficial y avanzas con «Continuar».</p>
@@ -314,16 +363,20 @@
 
             <button id="exam-feedback-end" class="toggle-card" data-feedback="end">
               <div class="toggle-card-head">
-                <strong>📝 Examen real (hoja 1–25 y nota al final)</strong>
+                <strong class="inline-ico">
+                  <img src="./assets/fluent/document-edit.svg" class="fi" alt="" aria-hidden="true" />
+                  Examen real (hoja 1–25 y nota al final)
+                </strong>
                 <span class="radio-dot"></span>
               </div>
-              <p>Como el examen en papel: salta preguntas, marca dudas 🚩, vuelve atrás y recibe el APTO/NO APTO al entregar.</p>
+              <p>Como el examen en papel: salta preguntas, marca dudas con bandera, vuelve atrás y recibe el APTO/NO APTO al entregar.</p>
             </button>
           </div>
         </div>
 
         <button id="btn-start-exam" class="btn btn-primary btn-lg btn-block">
-          ⏱️ Comenzar Simulacro Oficial →
+          <img src="./assets/fluent/clock-alarm.svg" class="fi" alt="" aria-hidden="true" />
+          Comenzar Simulacro Oficial →
         </button>
 
         <!-- Exam History -->
@@ -344,19 +397,27 @@
           <h2>Guía y Buscador</h2>
           <span class="top-bar-sub">Consulta las 300 preguntas y chuletas</span>
         </div>
-        <button class="icon-btn open-settings-btn" aria-label="Ajustes">⚙️</button>
+        <button class="icon-btn open-settings-btn" aria-label="Ajustes">
+          <img src="./assets/fluent/settings.svg" class="fi fi-md" alt="" aria-hidden="true" />
+        </button>
       </header>
 
       <main class="page-main">
         <div class="segmented" role="group" aria-label="Sección de guía">
-          <button id="guide-tab-search" class="seg-btn active" data-guide-tab="search">🔍 Buscador (300)</button>
-          <button id="guide-tab-cheats" class="seg-btn" data-guide-tab="cheats">📋 Chuletas 2027</button>
+          <button id="guide-tab-search" class="seg-btn active inline-ico" style="justify-content:center;" data-guide-tab="search">
+            <img src="./assets/fluent/search-sparkle.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+            Buscador (300)
+          </button>
+          <button id="guide-tab-cheats" class="seg-btn inline-ico" style="justify-content:center;" data-guide-tab="cheats">
+            <img src="./assets/fluent/clipboard-task.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+            Chuletas 2027
+          </button>
         </div>
 
         <!-- Search Pane -->
         <div id="guide-pane-search" class="guide-pane">
           <div class="search-box-wrap">
-            <span class="search-icon" aria-hidden="true">🔍</span>
+            <img src="./assets/fluent/search-sparkle.svg" class="fi search-icon" alt="" aria-hidden="true" />
             <input id="search-input" type="search" class="search-input" placeholder="Buscar: rey, Constitución, IVA, río, 016..." autocomplete="off" />
             <button id="btn-clear-search" class="search-clear hidden" aria-label="Limpiar búsqueda">✕</button>
           </div>
@@ -368,8 +429,14 @@
             <button class="f-pill" data-sfilter="3">T3</button>
             <button class="f-pill" data-sfilter="4">T4</button>
             <button class="f-pill" data-sfilter="5">T5</button>
-            <button class="f-pill" data-sfilter="starred">⭐ Favoritas</button>
-            <button class="f-pill" data-sfilter="failed">❌ Falladas</button>
+            <button class="f-pill inline-ico" data-sfilter="starred">
+              <img src="./assets/fluent/star.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Favoritas
+            </button>
+            <button class="f-pill inline-ico" data-sfilter="failed">
+              <img src="./assets/fluent/dismiss-circle.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Falladas
+            </button>
           </div>
 
           <div id="search-count" class="muted small-txt">Mostrando 300 preguntas</div>
@@ -393,11 +460,12 @@
             <strong id="quiz-counter">1 / 300</strong>
           </div>
           <div class="timers-wrap">
-            <button id="btn-open-sheet" class="sheet-trigger hidden" title="Hoja de respuestas 1-25">
-              📋 <span id="sheet-answered-count">0/25</span>
+            <button id="btn-open-sheet" class="sheet-trigger inline-ico hidden" title="Hoja de respuestas 1-25">
+              <img src="./assets/fluent/clipboard-task.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              <span id="sheet-answered-count">0/25</span>
             </button>
             <div id="quiz-timer" class="timer-pill" title="Tiempo">
-              <span class="timer-icon">⏱</span>
+              <img src="./assets/fluent/clock.svg" class="fi fi-sm" alt="" aria-hidden="true" />
               <span id="timer-main">00:00</span>
             </div>
             <div id="question-timer" class="q-timer-pill" title="Tiempo en esta pregunta">0s</div>
@@ -416,9 +484,15 @@
             <span id="q-score-live" class="q-live-score">✓ 0 · ✗ 0</span>
           </div>
           <div class="q-tools">
-            <button id="btn-speak-q" class="tool-btn" aria-label="Escuchar pregunta" title="Escuchar en voz alta">🔊</button>
-            <button id="btn-star-q" class="tool-btn" aria-label="Guardar en favoritas" title="Favorita">☆</button>
-            <button id="btn-flag-q" class="tool-btn hidden" aria-label="Marcar para revisar" title="Marcar duda">🚩</button>
+            <button id="btn-speak-q" class="tool-btn" aria-label="Escuchar pregunta" title="Escuchar en voz alta">
+              <img src="./assets/fluent/headphones.svg" class="fi" alt="" aria-hidden="true" />
+            </button>
+            <button id="btn-star-q" class="tool-btn" aria-label="Guardar en favoritas" title="Favorita">
+              <img src="./assets/fluent/star.svg" class="fi fi-muted" alt="" aria-hidden="true" />
+            </button>
+            <button id="btn-flag-q" class="tool-btn hidden" aria-label="Marcar para revisar" title="Marcar duda">
+              <img src="./assets/fluent/flag.svg" class="fi fi-muted" alt="" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
@@ -437,24 +511,28 @@
             </div>
           </div>
           <div id="feedback-explanation" class="feedback-explanation hidden">
-            <span class="exp-label">💡 Explicación del Manual CCSE 2027</span>
+            <span class="exp-label inline-ico">
+              <img src="./assets/fluent/lightbulb.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Explicación del Manual CCSE 2027
+            </span>
             <p id="feedback-explanation-text"></p>
           </div>
         </div>
       </main>
 
       <footer class="quiz-footer">
-        <!-- Standard single continue button (practice & instant exam) -->
         <div id="footer-instant" class="footer-row">
           <button id="btn-next" class="btn btn-primary btn-lg btn-block" disabled>
             Continuar →
           </button>
         </div>
 
-        <!-- Strict exam navigation row -->
         <div id="footer-strict" class="footer-strict hidden">
           <button id="btn-prev-strict" class="btn btn-outline">← Ant.</button>
-          <button id="btn-sheet-strict" class="btn btn-outline">📋 1–25</button>
+          <button id="btn-sheet-strict" class="btn btn-outline">
+            <img src="./assets/fluent/clipboard-task.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+            1–25
+          </button>
           <button id="btn-next-strict" class="btn btn-primary">Sig. →</button>
           <button id="btn-finish-strict" class="btn btn-secondary hidden">Entregar ✓</button>
         </div>
@@ -471,8 +549,12 @@
             <strong id="fc-counter">1 / 30</strong>
           </div>
           <div class="q-tools">
-            <button id="btn-fc-speak" class="tool-btn" aria-label="Escuchar">🔊</button>
-            <button id="btn-fc-star" class="tool-btn" aria-label="Favorita">☆</button>
+            <button id="btn-fc-speak" class="tool-btn" aria-label="Escuchar">
+              <img src="./assets/fluent/headphones.svg" class="fi" alt="" aria-hidden="true" />
+            </button>
+            <button id="btn-fc-star" class="tool-btn" aria-label="Favorita">
+              <img src="./assets/fluent/star.svg" class="fi fi-muted" alt="" aria-hidden="true" />
+            </button>
           </div>
         </div>
         <div class="progress-track">
@@ -492,7 +574,7 @@
                 <h2 id="fc-question" class="fc-q-text">...</h2>
                 <ul id="fc-options-preview" class="fc-options-preview"></ul>
               </div>
-              <div class="fc-tap-hint">👆 Toca la tarjeta para ver la respuesta</div>
+              <div class="fc-tap-hint">Toca la tarjeta para ver la respuesta</div>
             </div>
 
             <div class="fc-face fc-back">
@@ -503,11 +585,14 @@
               <div class="fc-face-body">
                 <div id="fc-answer" class="fc-answer-text">...</div>
                 <div class="fc-exp-box">
-                  <span class="exp-label">💡 Explicación del Manual 2027</span>
+                  <span class="exp-label inline-ico">
+                    <img src="./assets/fluent/lightbulb.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+                    Explicación del Manual 2027
+                  </span>
                   <p id="fc-explanation">...</p>
                 </div>
               </div>
-              <div class="fc-tap-hint">👆 Toca para volver a la pregunta</div>
+              <div class="fc-tap-hint">Toca para volver a la pregunta</div>
             </div>
           </div>
         </div>
@@ -515,8 +600,14 @@
 
       <footer class="quiz-footer">
         <div class="fc-actions">
-          <button id="btn-fc-again" class="btn btn-danger-soft btn-lg">🔁 Repasar luego</button>
-          <button id="btn-fc-know" class="btn btn-success btn-lg">✅ Ya me la sé</button>
+          <button id="btn-fc-again" class="btn btn-danger-soft btn-lg">
+            <img src="./assets/fluent/arrow-clockwise-dashes.svg" class="fi" alt="" aria-hidden="true" />
+            Repasar luego
+          </button>
+          <button id="btn-fc-know" class="btn btn-success btn-lg">
+            <img src="./assets/fluent/checkmark-circle.svg" class="fi" alt="" aria-hidden="true" />
+            Ya me la sé
+          </button>
         </div>
       </footer>
     </section>
@@ -565,7 +656,8 @@
 
         <div class="results-actions">
           <button id="btn-retry-missed" class="btn btn-secondary btn-block hidden">
-            🔁 Practicar solo las falladas (<span id="missed-count">0</span>)
+            <img src="./assets/fluent/arrow-clockwise-dashes.svg" class="fi" alt="" aria-hidden="true" />
+            Practicar solo las falladas (<span id="missed-count">0</span>)
           </button>
           <button id="btn-repeat-mode" class="btn btn-primary btn-block">
             Nuevo simulacro
@@ -591,19 +683,19 @@
     <!-- ==================== BOTTOM TAB BAR ==================== -->
     <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación principal">
       <button class="tab-btn active" data-tab="view-home">
-        <span class="tab-icon">🏠</span>
+        <img src="./assets/fluent/home.svg" class="fi fi-md" alt="" aria-hidden="true" />
         <span class="tab-lbl">Inicio</span>
       </button>
       <button class="tab-btn" data-tab="view-study">
-        <span class="tab-icon">📚</span>
+        <img src="./assets/fluent/book-open.svg" class="fi fi-md" alt="" aria-hidden="true" />
         <span class="tab-lbl">Estudio</span>
       </button>
       <button class="tab-btn" data-tab="view-exam-setup">
-        <span class="tab-icon">⏱️</span>
+        <img src="./assets/fluent/clock-alarm.svg" class="fi fi-md" alt="" aria-hidden="true" />
         <span class="tab-lbl">Examen</span>
       </button>
       <button class="tab-btn" data-tab="view-guide">
-        <span class="tab-icon">📖</span>
+        <img src="./assets/fluent/library.svg" class="fi fi-md" alt="" aria-hidden="true" />
         <span class="tab-lbl">Guía</span>
       </button>
     </nav>
@@ -624,7 +716,7 @@
       <div class="sheet-legend">
         <span><i class="dot dot-ans"></i> Respondida</span>
         <span><i class="dot dot-blank"></i> Sin responder</span>
-        <span><i class="dot dot-flag"></i> Duda 🚩</span>
+        <span class="inline-ico"><img src="./assets/fluent/flag.svg" class="fi fi-sm" alt="" aria-hidden="true" /> Duda</span>
       </div>
       <button id="btn-sheet-submit" class="btn btn-primary btn-block" style="margin-top:14px;">
         Finalizar y corregir examen
@@ -637,7 +729,10 @@
     <div class="modal-backdrop"></div>
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="modal-settings-title">⚙️ Ajustes y Plan de Estudio</h3>
+        <h3 id="modal-settings-title" class="inline-ico">
+          <img src="./assets/fluent/settings.svg" class="fi fi-md" alt="" aria-hidden="true" />
+          Ajustes y Plan de Estudio
+        </h3>
         <button id="btn-close-settings" class="icon-btn" aria-label="Cerrar">✕</button>
       </div>
       <div class="settings-body">
@@ -676,7 +771,10 @@
 
         <div class="setting-row">
           <div>
-            <strong>Auto-lectura en voz alta 🔊</strong>
+            <strong class="inline-ico">
+              <img src="./assets/fluent/headphones.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Auto-lectura en voz alta
+            </strong>
             <span class="muted small-txt">Lee automáticamente cada pregunta</span>
           </div>
           <label class="switch">
@@ -688,12 +786,18 @@
         <div class="setting-divider"></div>
 
         <div class="setting-field">
-          <label for="set-exam-date"><strong>📅 Fecha de tu examen CCSE</strong></label>
+          <label for="set-exam-date" class="inline-ico">
+            <img src="./assets/fluent/calendar.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+            <strong>Fecha de tu examen CCSE</strong>
+          </label>
           <input type="date" id="set-exam-date" class="text-input" />
         </div>
 
         <div class="setting-field">
-          <label for="set-daily-goal"><strong>🎯 Meta diaria de preguntas</strong></label>
+          <label for="set-daily-goal" class="inline-ico">
+            <img src="./assets/fluent/gauge.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+            <strong>Meta diaria de preguntas</strong>
+          </label>
           <select id="set-daily-goal" class="text-input">
             <option value="10">10 preguntas / día (suave)</option>
             <option value="20">20 preguntas / día (recomendado)</option>
@@ -705,16 +809,31 @@
         <div class="setting-divider"></div>
 
         <div class="setting-field">
-          <strong>💾 Progreso guardado en este celular</strong>
+          <strong class="inline-ico">
+            <img src="./assets/fluent/document-folder.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+            Progreso guardado en este celular
+          </strong>
           <span id="storage-status-text" class="muted small-txt">Tu progreso se guarda automáticamente en el dispositivo (localStorage + IndexedDB).</span>
           <div class="backup-actions">
-            <button id="btn-download-backup" class="btn btn-outline btn-sm">📥 Guardar archivo .json</button>
-            <button id="btn-upload-backup" class="btn btn-outline btn-sm">📂 Cargar archivo .json</button>
+            <button id="btn-download-backup" class="btn btn-outline btn-sm">
+              <img src="./assets/fluent/arrow-square-down.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Guardar archivo .json
+            </button>
+            <button id="btn-upload-backup" class="btn btn-outline btn-sm">
+              <img src="./assets/fluent/document-folder.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Cargar archivo .json
+            </button>
             <input type="file" id="backup-file-input" accept="application/json,.json" class="hidden" />
           </div>
           <div class="backup-actions">
-            <button id="btn-export-backup" class="btn btn-outline btn-sm">📋 Copiar código</button>
-            <button id="btn-import-backup" class="btn btn-outline btn-sm">🔑 Pegar código</button>
+            <button id="btn-export-backup" class="btn btn-outline btn-sm">
+              <img src="./assets/fluent/clipboard.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Copiar código
+            </button>
+            <button id="btn-import-backup" class="btn btn-outline btn-sm">
+              <img src="./assets/fluent/document-add.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+              Pegar código
+            </button>
           </div>
           <div id="backup-import-box" class="hidden" style="margin-top:8px;">
             <textarea id="backup-textarea" class="text-input" rows="3" placeholder="Pega aquí tu código de respaldo..."></textarea>
@@ -726,7 +845,8 @@
         <div class="setting-divider"></div>
 
         <button id="btn-reset-progress" class="btn btn-outline btn-block danger-text">
-          🗑️ Reiniciar todo el progreso
+          <img src="./assets/fluent/warning.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+          Reiniciar todo el progreso
         </button>
       </div>
     </div>
@@ -737,12 +857,18 @@
     <div class="modal-backdrop"></div>
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="modal-install-title">Instalar CCSE 2027 en tu celular</h3>
+        <h3 id="modal-install-title" class="inline-ico">
+          <img src="./assets/fluent/phone.svg" class="fi fi-md" alt="" aria-hidden="true" />
+          Instalar CCSE 2027 en tu celular
+        </h3>
         <button id="btn-close-install-modal" class="icon-btn" aria-label="Cerrar">✕</button>
       </div>
       <div class="modal-body">
         <div class="install-step-group">
-          <h4>📱 En Android (Chrome / Edge)</h4>
+          <h4 class="inline-ico">
+            <img src="./assets/fluent/phone.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+            En Android (Chrome / Edge)
+          </h4>
           <ol>
             <li>Pulsa el botón <strong>«Instalar»</strong> si aparece arriba, o toca el menú <strong>⋮</strong> (arriba a la derecha).</li>
             <li>Selecciona <strong>«Añadir a pantalla de inicio»</strong> o <strong>«Instalar aplicación»</strong>.</li>
@@ -750,7 +876,10 @@
           </ol>
         </div>
         <div class="install-step-group">
-          <h4>🍎 En iPhone / iPad (Safari)</h4>
+          <h4 class="inline-ico">
+            <img src="./assets/fluent/share-ios.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+            En iPhone / iPad (Safari)
+          </h4>
           <ol>
             <li>Abre esta página en <strong>Safari</strong>.</li>
             <li>Toca el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba, abajo en el centro).</li>

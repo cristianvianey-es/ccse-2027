@@ -2,7 +2,7 @@
 export const CHEATSHEETS = [
   {
     id: 'constitucion',
-    icon: '🏛️',
+    icon: 'building-government',
     tarea: 'Tarea 1',
     title: 'Constitución, Corona y Poderes del Estado',
     items: [
@@ -20,7 +20,7 @@ export const CHEATSHEETS = [
   },
   {
     id: 'lenguas',
-    icon: '🗣️',
+    icon: 'chat-multiple',
     tarea: 'Tarea 1',
     title: 'Lenguas oficiales e instituciones',
     items: [
@@ -34,7 +34,7 @@ export const CHEATSHEETS = [
   },
   {
     id: 'geografia',
-    icon: '🗺️',
+    icon: 'globe',
     tarea: 'Tarea 3',
     title: '17 Comunidades Autónomas y 2 Ciudades Autónomas',
     items: [
@@ -49,7 +49,7 @@ export const CHEATSHEETS = [
   },
   {
     id: 'derechos',
-    icon: '⚖️',
+    icon: 'shield-checkmark',
     tarea: 'Tarea 2',
     title: 'Derechos, Deberes y Claves de Verdadero / Falso',
     items: [
@@ -65,7 +65,7 @@ export const CHEATSHEETS = [
   },
   {
     id: 'cultura',
-    icon: '🎭',
+    icon: 'paint-brush',
     tarea: 'Tarea 4',
     title: 'Historia, Literatura, Arte y Fiestas',
     items: [
@@ -79,7 +79,7 @@ export const CHEATSHEETS = [
   },
   {
     id: 'sociedad',
-    icon: '🇪🇸',
+    icon: 'people-community',
     tarea: 'Tarea 5',
     title: 'Vida Cotidiana, Trámites, Edades y Teléfonos',
     items: [

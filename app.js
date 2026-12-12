@@ -544,7 +544,7 @@ function renderHome() {
   const goalPct = Math.min(100, Math.round((doneToday / goal) * 100));
   $('daily-goal-label').innerHTML = `Meta de hoy: <strong>${doneToday} / ${goal}</strong>`;
   $('daily-goal-fill').style.width = `${goalPct}%`;
-  $('streak-pill').textContent = `🔥 ${daily.streak || 0} ${daily.streak === 1 ? 'día' : 'días'}`;
+  $('streak-text').textContent = `${daily.streak || 0} ${daily.streak === 1 ? 'día' : 'días'}`;
 
   // Exam countdown
   if (settings.examDate) {
@@ -673,7 +673,10 @@ function renderExamTab() {
           <span class="h-badge ${item.apto ? 'apto' : 'no-apto'}">${item.apto ? 'APTO' : 'NO APTO'}</span>
           <strong>${item.correct}/${item.total}</strong>
         </div>
-        <div class="history-meta">⏱ ${formatTime(item.durationSeconds)} · ${dateStr}</div>
+        <div class="history-meta inline-ico">
+          <img src="./assets/fluent/clock.svg" class="fi fi-sm" alt="" aria-hidden="true" />
+          <span>${formatTime(item.durationSeconds)} · ${dateStr}</span>
+        </div>
       `;
       list.appendChild(row);
     });
@@ -692,7 +695,7 @@ function renderCheatsheets() {
     if (idx === 0) det.open = true;
     det.innerHTML = `
       <summary class="cheat-summary">
-        <span class="cheat-icon">${sheet.icon}</span>
+        <img src="./assets/fluent/${sheet.icon}.svg" class="fi fi-lg" alt="" aria-hidden="true" />
         <span class="cheat-title-wrap">
           <span class="cheat-tarea">${sheet.tarea}</span>
           <span>${sheet.title}</span>
@@ -747,20 +750,23 @@ function renderSearchResults() {
           <span class="q-id">#${q.id}</span>
         </div>
         <div class="q-tools">
-          <button class="tool-btn s-speak" aria-label="Escuchar">🔊</button>
-          <button class="tool-btn s-star ${starred ? 'active-star' : ''}" aria-label="Favorita">${starred ? '★' : '☆'}</button>
+          <button class="tool-btn s-speak" aria-label="Escuchar">
+            <img src="./assets/fluent/headphones.svg" class="fi" alt="" aria-hidden="true" />
+          </button>
+          <button class="tool-btn s-star ${starred ? 'active-star' : ''}" aria-label="Favorita">
+            <img src="./assets/fluent/star.svg" class="fi fi-muted" alt="" aria-hidden="true" />
+          </button>
         </div>
       </div>
       <div class="s-card-q">${q.question}</div>
       <div class="s-card-ans">✓ ${q.answer.toUpperCase()}. ${q.options[q.answer]}</div>
-      ${q.explanation ? `<div class="s-card-exp">💡 ${q.explanation}</div>` : ''}
+      ${q.explanation ? `<div class="s-card-exp inline-ico" style="align-items:flex-start;"><img src="./assets/fluent/lightbulb.svg" class="fi fi-sm" style="margin-top:2px;" alt="" aria-hidden="true" /><span>${q.explanation}</span></div>` : ''}
     `;
     card.querySelector('.s-speak').addEventListener('click', (e) => {
       speakText(`${q.question}. Respuesta correcta: ${q.options[q.answer]}. ${q.explanation || ''}`, e.currentTarget);
     });
     card.querySelector('.s-star').addEventListener('click', (e) => {
       const nowStar = toggleStarred(q.id);
-      e.currentTarget.textContent = nowStar ? '★' : '☆';
       e.currentTarget.classList.toggle('active-star', nowStar);
     });
     container.appendChild(card);
@@ -971,7 +977,6 @@ function renderCurrentQuestion() {
 
   // Star button
   const starred = isStarred(q.id);
-  $('btn-star-q').textContent = starred ? '★' : '☆';
   $('btn-star-q').classList.toggle('active-star', starred);
 
   const tareaInfo = TAREAS[q.tarea];
@@ -1161,7 +1166,7 @@ function openExamSheet() {
 
   const answeredCount = Object.keys(s.answers).length;
   const blankCount = s.questions.length - answeredCount;
-  $('sheet-summary').textContent = `Respondidas: ${answeredCount} · En blanco: ${blankCount} · Dudas 🚩: ${s.flagged.size}`;
+  $('sheet-summary').textContent = `Respondidas: ${answeredCount} · En blanco: ${blankCount} · Dudas: ${s.flagged.size}`;
 
   const grid = $('sheet-grid');
   grid.innerHTML = '';
@@ -1252,7 +1257,6 @@ function renderFlashcard() {
   $('fc-explanation').textContent = q.explanation || 'Consulta el Manual CCSE 2027 para ampliar este tema.';
 
   const starred = isStarred(q.id);
-  $('btn-fc-star').textContent = starred ? '★' : '☆';
   $('btn-fc-star').classList.toggle('active-star', starred);
 }
 
@@ -1379,7 +1383,9 @@ function finishSession(timedOut = false) {
   }
 
   const btnRepeat = $('btn-repeat-mode');
-  btnRepeat.textContent = isExam ? '⏱️ Nuevo simulacro oficial' : '🧠 Nuevo repaso inteligente';
+  btnRepeat.innerHTML = isExam
+    ? '<img src="./assets/fluent/clock-alarm.svg" class="fi" alt="" aria-hidden="true" /> Nuevo simulacro oficial'
+    : '<img src="./assets/fluent/book-open-lightbulb.svg" class="fi" alt="" aria-hidden="true" /> Nuevo repaso inteligente';
   btnRepeat.onclick = () => {
     if (isExam) startOfficialExam();
     else startPractice('smart');
@@ -1421,14 +1427,14 @@ function renderReviewList() {
     el.innerHTML = `
       <div class="review-meta">
         <span>${TAREAS[q.tarea].short} · #${q.id}</span>
-        <span>${a ? `⏱ ${a.timeSec}s` : 'En blanco'}</span>
+        <span>${a ? `${a.timeSec}s` : 'En blanco'}</span>
       </div>
       <div class="review-q">${q.question}</div>
       <div class="review-ans">
         ${!isRight ? `<span class="bad">✕ Tu respuesta: ${chosenText}</span>` : ''}
         <span class="good">✓ Correcta: ${correctText}</span>
       </div>
-      ${q.explanation ? `<div class="review-exp">💡 ${q.explanation}</div>` : ''}
+      ${q.explanation ? `<div class="review-exp inline-ico" style="align-items:flex-start;"><img src="./assets/fluent/lightbulb.svg" class="fi fi-sm" style="margin-top:2px;" alt="" aria-hidden="true" /><span>${q.explanation}</span></div>` : ''}
     `;
     list.appendChild(el);
   });
@@ -1727,7 +1733,6 @@ function wireEvents() {
     if (!state.session) return;
     const q = state.session.questions[state.session.index];
     const nowStar = toggleStarred(q.id);
-    $('btn-star-q').textContent = nowStar ? '★' : '☆';
     $('btn-star-q').classList.toggle('active-star', nowStar);
   });
   $('btn-flag-q').addEventListener('click', () => {
@@ -1771,7 +1776,6 @@ function wireEvents() {
     if (!state.fcSession) return;
     const q = state.fcSession.questions[state.fcSession.index];
     const nowStar = toggleStarred(q.id);
-    $('btn-fc-star').textContent = nowStar ? '★' : '☆';
     $('btn-fc-star').classList.toggle('active-star', nowStar);
   });
 
