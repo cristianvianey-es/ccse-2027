@@ -9,6 +9,7 @@ const STORAGE_KEYS = {
   SETTINGS: 'ccse2027_settings_v2',
   DAILY: 'ccse2027_daily_v2',
   THEME: 'ccse2027_theme_v1',
+  INSTALLED: 'ccse2027_installed_v1',
 };
 
 const IDB_NAME = 'ccse2027_device_storage';
@@ -439,7 +440,7 @@ function speakQuestion(q, btnEl = null) {
 function playFeedbackTone(isCorrect) {
   const settings = loadSettings();
   if (settings.haptics && navigator.vibrate) {
-    navigator.vibrate(isCorrect ? 18 : [35, 40, 35]);
+    navigator.vibrate(isCorrect ? 22 : [45, 45, 45]);
   }
   if (!settings.sound) return;
   try {
@@ -449,28 +450,55 @@ function playFeedbackTone(isCorrect) {
     const ctx = state.audioCtx;
     if (ctx.state === 'suspended') ctx.resume();
 
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
     const now = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.55, now);
+    master.connect(ctx.destination);
+
     if (isCorrect) {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.11);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-      osc.start(now);
-      osc.stop(now + 0.19);
+      // Bright, clear two-note ascending chime (C5 -> G5)
+      const notes = [
+        { freq: 523.25, start: 0, dur: 0.14 },
+        { freq: 783.99, start: 0.11, dur: 0.24 },
+      ];
+      notes.forEach(({ freq, start, dur }) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + start);
+        g.gain.setValueAtTime(0.001, now + start);
+        g.gain.linearRampToValueAtTime(0.95, now + start + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      });
     } else {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(175, now + 0.16);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-      osc.start(now);
-      osc.stop(now + 0.21);
+      // Clear, unmistakable two-step descending error tone
+      const notes = [
+        { freq: 290, start: 0, dur: 0.14 },
+        { freq: 195, start: 0.13, dur: 0.24 },
+      ];
+      notes.forEach(({ freq, start, dur }) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + start);
+        g.gain.setValueAtTime(0.001, now + start);
+        g.gain.linearRampToValueAtTime(0.55, now + start + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1100, now + start);
+
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(master);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      });
     }
   } catch {}
 }
@@ -1449,17 +1477,7 @@ function openSettingsModal() {
   $('set-autoread').checked = settings.autoRead;
   $('set-exam-date').value = settings.examDate || '';
   $('set-daily-goal').value = String(settings.dailyGoal || 20);
-  $('backup-import-box').classList.add('hidden');
-  $('backup-msg').classList.add('hidden');
   $('modal-settings').classList.remove('hidden');
-
-  if (navigator.storage && navigator.storage.persisted) {
-    navigator.storage.persisted().then((persisted) => {
-      $('storage-status-text').textContent = persisted
-        ? '✓ Almacenamiento persistente protegido en este celular (localStorage + IndexedDB).'
-        : '✓ Progreso guardado localmente en este celular (localStorage + IndexedDB).';
-    }).catch(() => {});
-  }
 }
 
 function buildBackupPayload() {
@@ -1483,78 +1501,6 @@ function applyBackupPayload(parsed, syncMirror = true) {
   if (syncMirror) mirrorStateToIDB();
 }
 
-function downloadBackupFile() {
-  const payload = buildBackupPayload();
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `ccse-2027-progreso-${todayKey()}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  const msg = $('backup-msg');
-  msg.classList.remove('hidden');
-  msg.textContent = `✓ Archivo ccse-2027-progreso-${todayKey()}.json guardado en tu celular.`;
-}
-
-function handleUploadBackupFile(file) {
-  if (!file) return;
-  const msg = $('backup-msg');
-  msg.classList.remove('hidden');
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(String(reader.result || ''));
-      applyBackupPayload(parsed, true);
-      msg.textContent = '✓ Progreso restaurado correctamente desde el archivo.';
-      renderHome();
-      renderStudyTab();
-      renderExamTab();
-    } catch {
-      msg.textContent = '✕ El archivo seleccionado no es un respaldo válido de CCSE 2027.';
-    }
-  };
-  reader.readAsText(file);
-}
-
-function exportBackupCode() {
-  const code = btoa(unescape(encodeURIComponent(JSON.stringify(buildBackupPayload()))));
-  const msg = $('backup-msg');
-  msg.classList.remove('hidden');
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(code).then(
-      () => { msg.textContent = '✓ Código copiado al portapapeles. Guárdalo en tus notas o WhatsApp.'; },
-      () => {
-        $('backup-import-box').classList.remove('hidden');
-        $('backup-textarea').value = code;
-        msg.textContent = 'Copia el código mostrado abajo.';
-      }
-    );
-  } else {
-    $('backup-import-box').classList.remove('hidden');
-    $('backup-textarea').value = code;
-    msg.textContent = 'Copia el código mostrado abajo.';
-  }
-}
-
-function applyBackupCode() {
-  const raw = $('backup-textarea').value.trim();
-  const msg = $('backup-msg');
-  msg.classList.remove('hidden');
-  try {
-    const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
-    applyBackupPayload(parsed, true);
-    msg.textContent = '✓ Progreso restaurado con éxito.';
-    renderHome();
-    renderStudyTab();
-    renderExamTab();
-  } catch {
-    msg.textContent = '✕ El código no es válido. Verifica que esté completo.';
-  }
-}
-
 // ==================== CONFIRM MODAL ====================
 let confirmCallback = null;
 function openConfirmModal(title, message, onConfirm) {
@@ -1569,21 +1515,52 @@ function closeConfirmModal() {
 }
 
 // ==================== PWA ====================
+function isAppInstalled() {
+  const standaloneDisplay =
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) ||
+    (window.matchMedia && window.matchMedia('(display-mode: minimal-ui)').matches);
+  const iosStandalone = window.navigator.standalone === true;
+  const androidRef = document.referrer && document.referrer.startsWith('android-app://');
+  if (standaloneDisplay || iosStandalone || androidRef) {
+    localStorage.setItem(STORAGE_KEYS.INSTALLED, '1');
+    return true;
+  }
+  return localStorage.getItem(STORAGE_KEYS.INSTALLED) === '1';
+}
+
+function hideInstallUI() {
+  $('install-banner').classList.add('hidden');
+  $('btn-ios-install-help').classList.add('hidden');
+}
+
 function setupPWA() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
+
+  if (isAppInstalled()) {
+    hideInstallUI();
+  }
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
+    if (isAppInstalled()) {
+      hideInstallUI();
+      return;
+    }
     state.deferredInstallPrompt = e;
     $('install-banner').classList.remove('hidden');
   });
+
   window.addEventListener('appinstalled', () => {
     state.deferredInstallPrompt = null;
-    $('install-banner').classList.add('hidden');
+    localStorage.setItem(STORAGE_KEYS.INSTALLED, '1');
+    hideInstallUI();
   });
+
   $('btn-install-app').addEventListener('click', async () => {
     if (!state.deferredInstallPrompt) {
       $('modal-install').classList.remove('hidden');
@@ -1591,7 +1568,10 @@ function setupPWA() {
     }
     state.deferredInstallPrompt.prompt();
     const { outcome } = await state.deferredInstallPrompt.userChoice;
-    if (outcome === 'accepted') $('install-banner').classList.add('hidden');
+    if (outcome === 'accepted') {
+      localStorage.setItem(STORAGE_KEYS.INSTALLED, '1');
+      hideInstallUI();
+    }
     state.deferredInstallPrompt = null;
   });
 }
@@ -1806,20 +1786,6 @@ function wireEvents() {
   $('set-exam-date').addEventListener('change', (e) => { const s = loadSettings(); s.examDate = e.target.value; saveSettings(s); renderHome(); });
   $('set-daily-goal').addEventListener('change', (e) => { const s = loadSettings(); s.dailyGoal = Number(e.target.value); saveSettings(s); renderHome(); });
 
-  $('btn-download-backup').addEventListener('click', downloadBackupFile);
-  $('btn-upload-backup').addEventListener('click', () => $('backup-file-input').click());
-  $('backup-file-input').addEventListener('change', (e) => {
-    handleUploadBackupFile(e.target.files?.[0]);
-    e.target.value = '';
-  });
-  $('btn-export-backup').addEventListener('click', exportBackupCode);
-  $('btn-import-backup').addEventListener('click', () => {
-    $('backup-import-box').classList.toggle('hidden');
-    $('backup-textarea').value = '';
-    $('backup-textarea').focus();
-  });
-  $('btn-apply-backup').addEventListener('click', applyBackupCode);
-
   $('btn-reset-progress').addEventListener('click', () => {
     $('modal-settings').classList.add('hidden');
     openConfirmModal(
@@ -1827,7 +1793,7 @@ function wireEvents() {
       'Se borrarán tus preguntas dominadas, fallos, favoritas, racha y simulacros guardados.',
       () => {
         Object.values(STORAGE_KEYS).forEach((k) => {
-          if (k !== STORAGE_KEYS.THEME) localStorage.removeItem(k);
+          if (k !== STORAGE_KEYS.THEME && k !== STORAGE_KEYS.INSTALLED) localStorage.removeItem(k);
         });
         openMirrorDB().then((db) => {
           const tx = db.transaction(IDB_STORE, 'readwrite');

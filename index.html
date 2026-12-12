@@ -808,41 +808,9 @@
 
         <div class="setting-divider"></div>
 
-        <div class="setting-field">
-          <strong class="inline-ico">
-            <img src="./assets/fluent/document-folder.svg" class="fi fi-sm" alt="" aria-hidden="true" />
-            Progreso guardado en este celular
-          </strong>
-          <span id="storage-status-text" class="muted small-txt">Tu progreso se guarda automáticamente en el dispositivo (localStorage + IndexedDB).</span>
-          <div class="backup-actions">
-            <button id="btn-download-backup" class="btn btn-outline btn-sm">
-              <img src="./assets/fluent/arrow-square-down.svg" class="fi fi-sm" alt="" aria-hidden="true" />
-              Guardar archivo .json
-            </button>
-            <button id="btn-upload-backup" class="btn btn-outline btn-sm">
-              <img src="./assets/fluent/document-folder.svg" class="fi fi-sm" alt="" aria-hidden="true" />
-              Cargar archivo .json
-            </button>
-            <input type="file" id="backup-file-input" accept="application/json,.json" class="hidden" />
-          </div>
-          <div class="backup-actions">
-            <button id="btn-export-backup" class="btn btn-outline btn-sm">
-              <img src="./assets/fluent/clipboard.svg" class="fi fi-sm" alt="" aria-hidden="true" />
-              Copiar código
-            </button>
-            <button id="btn-import-backup" class="btn btn-outline btn-sm">
-              <img src="./assets/fluent/document-add.svg" class="fi fi-sm" alt="" aria-hidden="true" />
-              Pegar código
-            </button>
-          </div>
-          <div id="backup-import-box" class="hidden" style="margin-top:8px;">
-            <textarea id="backup-textarea" class="text-input" rows="3" placeholder="Pega aquí tu código de respaldo..."></textarea>
-            <button id="btn-apply-backup" class="btn btn-primary btn-sm btn-block" style="margin-top:6px;">Aplicar respaldo</button>
-          </div>
-          <p id="backup-msg" class="muted small-txt hidden"></p>
-        </div>
-
-        <div class="setting-divider"></div>
+        <p class="muted small-txt" style="margin:0;">
+          Tu progreso y simulacros se guardan automáticamente en este dispositivo.
+        </p>
 
         <button id="btn-reset-progress" class="btn btn-outline btn-block danger-text">
           <img src="./assets/fluent/warning.svg" class="fi fi-sm" alt="" aria-hidden="true" />
