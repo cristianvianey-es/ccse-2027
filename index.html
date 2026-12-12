@@ -175,16 +175,34 @@
           <div id="home-tarea-map" class="tarea-map"></div>
         </section>
 
-        <!-- Install & Source -->
+        <!-- Install Guide (only visible in browser before installing; hidden automatically once installed) -->
+        <section id="install-guide-card" class="install-guide-card">
+          <h3 class="inline-ico">
+            <img src="./assets/fluent/phone.svg" class="fi" alt="" aria-hidden="true" />
+            Instalar como app (sin barra de URL y sin internet)
+          </h3>
+          <div class="install-guide-steps">
+            <div class="install-guide-row">
+              <img src="./assets/fluent/phone.svg" class="fi" style="margin-top:2px;" alt="" aria-hidden="true" />
+              <div>
+                <strong>Android (Chrome):</strong> toca el botón <strong>«Instalar»</strong> arriba, o el menú <strong>⋮</strong> → <strong>«Añadir a pantalla de inicio»</strong> → elige <strong>«Instalar»</strong> (no <em>Crear acceso directo</em>).
+              </div>
+            </div>
+            <div class="install-guide-row">
+              <img src="./assets/fluent/share-ios.svg" class="fi" style="margin-top:2px;" alt="" aria-hidden="true" />
+              <div>
+                <strong>iPhone / iPad (Safari):</strong> ábrela en <strong>Safari</strong>, toca el botón <strong>Compartir</strong> (abajo en el centro) → <strong>«Añadir a pantalla de inicio»</strong> → <strong>«Añadir»</strong>.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Guide Shortcut & Source -->
         <section class="card-section compact-info">
           <div class="info-actions">
-            <button id="btn-ios-install-help" class="btn btn-outline btn-sm hidden">
-              <img src="./assets/fluent/phone.svg" class="fi fi-sm" alt="" aria-hidden="true" />
-              Instalar en móvil
-            </button>
             <button id="btn-open-guide-from-home" class="btn btn-outline btn-sm">
               <img src="./assets/fluent/clipboard-task.svg" class="fi fi-sm" alt="" aria-hidden="true" />
-              Chuletas 2027
+              Chuletas del Manual 2027
             </button>
           </div>
           <p class="source-note">

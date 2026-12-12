@@ -95,9 +95,39 @@ html, body {
 /* Never show install prompts when running as an installed PWA */
 @media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
   #install-banner,
-  #btn-ios-install-help {
+  #install-guide-card {
     display: none !important;
   }
+}
+
+.install-guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  box-shadow: var(--shadow-sm);
+}
+.install-guide-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+.install-guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.install-guide-steps strong { color: var(--text); }
+.install-guide-row {
+  background: var(--surface-alt);
+  border-radius: 11px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
 }
 
 /* Fluent Color SVG Icons */

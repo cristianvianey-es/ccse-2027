@@ -1531,7 +1531,7 @@ function isAppInstalled() {
 
 function hideInstallUI() {
   $('install-banner').classList.add('hidden');
-  $('btn-ios-install-help').classList.add('hidden');
+  $('install-guide-card').classList.add('hidden');
 }
 
 function setupPWA() {
@@ -1547,15 +1547,8 @@ function setupPWA() {
     }).catch(() => {});
   }
 
-  const installed = isAppInstalled();
-  if (installed) {
+  if (isAppInstalled()) {
     hideInstallUI();
-  } else {
-    // Only show manual iOS install guide button on iOS browsers (Android uses native beforeinstallprompt)
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-    if (isIOS) {
-      $('btn-ios-install-help').classList.remove('hidden');
-    }
   }
 
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -1819,7 +1812,6 @@ function wireEvents() {
   });
 
   // Install modal
-  $('btn-ios-install-help').addEventListener('click', () => $('modal-install').classList.remove('hidden'));
   $('btn-close-install-modal').addEventListener('click', () => $('modal-install').classList.add('hidden'));
   $('modal-install').querySelector('.modal-backdrop').addEventListener('click', () => $('modal-install').classList.add('hidden'));
 
