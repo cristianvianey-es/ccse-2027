@@ -1,10 +1,11 @@
-const CACHE_NAME = 'ccse-2027-v1';
+const CACHE_NAME = 'ccse-2027-v2';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './data/questions.js',
+  './data/cheatsheets.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

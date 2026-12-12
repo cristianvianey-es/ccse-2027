@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CCSE 2027 · Práctica y Simulador Oficial</title>
-  <meta name="description" content="Practica las 300 preguntas oficiales del examen CCSE 2027 del Instituto Cervantes y haz simulacros oficiales de 25 preguntas en 45 minutos." />
+  <meta name="description" content="App móvil instalable para preparar el examen CCSE 2027 del Instituto Cervantes: 300 preguntas oficiales con explicación, simulador de 25 preguntas en 45 min, flashcards, audio y repaso inteligente." />
   <meta name="theme-color" content="#9e1b2a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -18,136 +18,193 @@
 </head>
 <body>
   <div id="app" class="app-shell">
-    <!-- ==================== HOME VIEW ==================== -->
-    <section id="view-home" class="view view-active" aria-label="Inicio">
+
+    <!-- ==================== TAB 1: INICIO ==================== -->
+    <section id="view-home" class="view view-active has-tabbar" aria-label="Inicio">
       <header class="home-header">
         <div class="brand-row">
           <div class="brand-badge" aria-hidden="true">ES</div>
           <div class="brand-text">
             <h1>CCSE 2027</h1>
-            <p class="subtitle">Examen Instituto Cervantes · 300 preguntas oficiales</p>
+            <p class="subtitle">Instituto Cervantes · 300 preguntas + explicaciones</p>
           </div>
-          <button id="btn-theme" class="icon-btn" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
-            <span id="theme-icon">🌙</span>
-          </button>
+          <button id="btn-open-settings" class="icon-btn" aria-label="Ajustes" title="Ajustes">⚙️</button>
         </div>
 
         <div id="install-banner" class="install-banner hidden">
           <div class="install-banner-text">
             <strong>Instalar como app</strong>
-            <span>Úsala desde tu pantalla de inicio incluso sin internet</span>
+            <span>Úsala desde tu pantalla de inicio sin internet</span>
           </div>
           <button id="btn-install-app" class="btn-install">Instalar</button>
         </div>
       </header>
 
-      <main class="home-main">
-        <!-- Resume saved practice if exists -->
+      <main class="page-main">
+        <!-- Resume saved practice -->
         <div id="resume-card" class="resume-card hidden">
           <div class="resume-info">
-            <span class="resume-tag">Sesión en curso</span>
-            <strong id="resume-title">Práctica en progreso</strong>
-            <span id="resume-meta" class="muted">Pregunta 12 de 300 · 04:15</span>
+            <span class="resume-tag">Sesión guardada</span>
+            <strong id="resume-title">Práctica en curso</strong>
+            <span id="resume-meta" class="muted">Pregunta 1 de 300</span>
           </div>
           <div class="resume-actions">
-            <button id="btn-resume" class="btn btn-primary btn-sm">Continuar</button>
-            <button id="btn-discard-resume" class="btn btn-ghost btn-sm" aria-label="Descartar sesión">✕</button>
+            <button id="btn-resume" class="btn btn-primary btn-sm">Seguir</button>
+            <button id="btn-discard-resume" class="btn btn-ghost btn-sm" aria-label="Descartar">✕</button>
           </div>
         </div>
 
-        <!-- Stats summary -->
-        <div class="stats-grid" aria-label="Resumen de progreso">
+        <!-- Readiness + Daily Goal + Countdown Card -->
+        <div class="readiness-card">
+          <div class="ring-wrap" aria-label="Probabilidad estimada de aprobar">
+            <svg class="ring-svg" viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="42" />
+              <circle id="readiness-ring" class="ring-fg" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+            </svg>
+            <div class="ring-center">
+              <strong id="readiness-pct">0%</strong>
+              <span>APTO</span>
+            </div>
+          </div>
+
+          <div class="readiness-info">
+            <div class="readiness-title-row">
+              <h2 id="readiness-status">Empieza a practicar</h2>
+            </div>
+            <p id="readiness-desc" class="muted">Probabilidad estimada según tu dominio por tareas y simulacros.</p>
+
+            <div class="daily-goal-box">
+              <div class="daily-top">
+                <span id="daily-goal-label">Meta de hoy: <strong>0 / 20</strong></span>
+                <span id="streak-pill" class="streak-pill">🔥 0 días</span>
+              </div>
+              <div class="mini-bar"><div id="daily-goal-fill" class="mini-bar-fill"></div></div>
+            </div>
+
+            <button id="btn-exam-date-chip" class="date-chip">
+              <span>📅</span>
+              <span id="exam-date-text">Fijar fecha de tu examen CCSE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="stats-grid" aria-label="Estadísticas">
           <div class="stat-card">
             <span class="stat-value" id="stat-mastered">0<small>/300</small></span>
             <span class="stat-label">Dominadas</span>
           </div>
           <div class="stat-card">
             <span class="stat-value" id="stat-accuracy">—</span>
-            <span class="stat-label">Acierto global</span>
+            <span class="stat-label">Acierto</span>
           </div>
           <div class="stat-card">
             <span class="stat-value" id="stat-exams">0</span>
-            <span class="stat-label">Simulacros APTO</span>
+            <span class="stat-label">APTOs</span>
           </div>
         </div>
 
         <!-- Primary Action Cards -->
         <div class="mode-cards">
-          <button id="btn-open-practice" class="mode-card mode-practice">
-            <div class="mode-icon" aria-hidden="true">📚</div>
+          <button id="btn-home-smart" class="mode-card mode-smart">
+            <div class="mode-icon" aria-hidden="true">🧠</div>
             <div class="mode-body">
               <div class="mode-title-row">
-                <h2>Practicar</h2>
-                <span class="pill pill-warm">300 preguntas</span>
+                <h3>Repaso Inteligente</h3>
+                <span class="pill pill-indigo" id="smart-due-pill">15 preg.</span>
               </div>
-              <p>Practica con todo el banco oficial, por tarea o repasa tus fallos con cronómetro y corrección al instante.</p>
+              <p>Prioriza automáticamente tus fallos, preguntas vencidas y las que aún no dominas.</p>
             </div>
             <span class="mode-arrow" aria-hidden="true">›</span>
           </button>
 
-          <button id="btn-open-exam" class="mode-card mode-exam">
+          <button id="btn-home-exam" class="mode-card mode-exam">
             <div class="mode-icon" aria-hidden="true">⏱️</div>
             <div class="mode-body">
               <div class="mode-title-row">
-                <h2>Simular Examen</h2>
-                <span class="pill pill-crimson">Oficial · 45 min</span>
+                <h3>Simular Examen Oficial</h3>
+                <span class="pill pill-crimson">25 preg. · 45 min</span>
               </div>
-              <p>25 preguntas aleatorias con la estructura oficial de las 5 tareas. Mínimo 15/25 (60%) para APTO.</p>
+              <p>Estructura exacta del Instituto Cervantes con hoja 1–25, banderas 🚩 y nota APTO/NO APTO.</p>
+            </div>
+            <span class="mode-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <button id="btn-home-practice" class="mode-card mode-practice">
+            <div class="mode-icon" aria-hidden="true">📚</div>
+            <div class="mode-body">
+              <div class="mode-title-row">
+                <h3>Practicar las 300</h3>
+                <span class="pill pill-warm">Temario 2027</span>
+              </div>
+              <p>Todas las preguntas, por tarea, favoritas ⭐, falladas o modo Flashcards rápidas.</p>
             </div>
             <span class="mode-arrow" aria-hidden="true">›</span>
           </button>
         </div>
 
-        <!-- Quick Failed Review Button (visible when failed > 0) -->
-        <button id="btn-quick-failed" class="failed-shortcut hidden">
-          <span class="failed-dot"></span>
-          <span id="failed-shortcut-text">Repasar preguntas falladas</span>
-          <span class="failed-chevron">›</span>
-        </button>
+        <!-- Quick Shortcuts Row (Failed & Starred) -->
+        <div class="shortcuts-row">
+          <button id="btn-quick-failed" class="shortcut-pill danger hidden">
+            <span>❌ Falladas (<strong id="home-failed-count">0</strong>)</span>
+          </button>
+          <button id="btn-quick-starred" class="shortcut-pill gold hidden">
+            <span>⭐ Favoritas (<strong id="home-starred-count">0</strong>)</span>
+          </button>
+        </div>
 
-        <!-- Recent Exam History -->
-        <section id="history-section" class="card-section hidden">
+        <!-- Mastery Map by Tarea -->
+        <section class="card-section">
           <div class="section-header">
-            <h3>Últimos simulacros</h3>
-            <button id="btn-clear-history" class="text-link">Borrar</button>
+            <h3>Dominio por tareas</h3>
+            <span class="muted small-txt">Toca una para practicar</span>
           </div>
-          <div id="history-list" class="history-list"></div>
+          <div id="home-tarea-map" class="tarea-map"></div>
         </section>
 
-        <!-- Official info & Install help -->
-        <section class="card-section info-card">
-          <h3>Sobre el examen CCSE 2027</h3>
-          <ul class="info-list">
-            <li><strong>25 preguntas aleatorias</strong> del banco oficial de 300 preguntas del Manual 2027.</li>
-            <li><strong>Distribución oficial:</strong> Tarea 1 (10), Tarea 2 (3 V/F), Tarea 3 (2), Tarea 4 (3) y Tarea 5 (7).</li>
-            <li><strong>Tiempo límite:</strong> 45 minutos. Las respuestas incorrectas no restan puntos.</li>
-            <li><strong>Calificación APTO:</strong> al menos 15 respuestas correctas (60%).</li>
-          </ul>
+        <!-- Install & Source -->
+        <section class="card-section compact-info">
           <div class="info-actions">
-            <button id="btn-ios-install-help" class="btn btn-outline btn-sm">📲 Cómo instalar en el móvil</button>
-            <button id="btn-reset-progress" class="btn btn-ghost btn-sm danger-text">Reiniciar progreso</button>
+            <button id="btn-ios-install-help" class="btn btn-outline btn-sm">📲 Instalar en móvil</button>
+            <button id="btn-open-guide-from-home" class="btn btn-outline btn-sm">📋 Chuletas 2027</button>
           </div>
           <p class="source-note">
-            Basado en el <a href="https://cervantes.org/sites/public/produccion/files/2026-12/Manual_CCSE_2027.pdf" target="_blank" rel="noopener noreferrer">Manual CCSE 2027 del Instituto Cervantes</a>. Funciona sin conexión tras la primera carga.
+            Banco y explicaciones basados en el <a href="https://cervantes.org/sites/public/produccion/files/2026-12/Manual_CCSE_2027.pdf" target="_blank" rel="noopener noreferrer">Manual CCSE 2027 del Instituto Cervantes</a>. 100% gratis y sin conexión.
           </p>
         </section>
       </main>
     </section>
 
-    <!-- ==================== PRACTICE SETUP VIEW ==================== -->
-    <section id="view-practice-setup" class="view" aria-label="Configurar práctica">
+    <!-- ==================== TAB 2: ESTUDIO ==================== -->
+    <section id="view-study" class="view has-tabbar" aria-label="Estudio y práctica">
       <header class="top-bar">
-        <button class="icon-btn back-home" aria-label="Volver al inicio">←</button>
         <div class="top-bar-title">
-          <h2>Modo Práctica</h2>
-          <span class="top-bar-sub">Elige cómo quieres practicar</span>
+          <h2>Estudio y Práctica</h2>
+          <span class="top-bar-sub">300 preguntas oficiales · Manual 2027</span>
         </div>
-        <div class="top-bar-spacer"></div>
+        <button class="icon-btn open-settings-btn" aria-label="Ajustes">⚙️</button>
       </header>
 
-      <main class="setup-main">
+      <main class="page-main">
+        <!-- Flashcards Banner -->
+        <div class="flashcard-banner">
+          <div class="fc-banner-head">
+            <div>
+              <span class="pill pill-indigo">Repaso exprés</span>
+              <h3>🃏 Modo Flashcards</h3>
+              <p>Voltea tarjetas rápidamente para memorizar pregunta + respuesta + explicación.</p>
+            </div>
+          </div>
+          <div class="fc-quick-btns">
+            <button class="btn btn-primary btn-sm" data-fc-scope="smart">🧠 Inteligentes</button>
+            <button class="btn btn-outline btn-sm" data-fc-scope="all">Todas (300)</button>
+            <button class="btn btn-outline btn-sm" data-fc-scope="failed" id="btn-fc-failed">❌ Falladas</button>
+            <button class="btn btn-outline btn-sm" data-fc-scope="starred" id="btn-fc-starred">⭐ Favoritas</button>
+          </div>
+        </div>
+
         <div class="setup-block">
-          <label class="setup-label">Orden de las preguntas</label>
+          <label class="setup-label">Orden al practicar</label>
           <div class="segmented" role="group" aria-label="Orden">
             <button id="opt-order-random" class="seg-btn active" data-order="random">🔀 Aleatorio</button>
             <button id="opt-order-seq" class="seg-btn" data-order="sequential">🔢 En orden</button>
@@ -155,11 +212,19 @@
         </div>
 
         <div class="setup-block">
-          <label class="setup-label">¿Qué preguntas practicar?</label>
+          <label class="setup-label">Modos de práctica</label>
           <div class="practice-options">
+            <button class="choice-card accent-indigo" data-practice-scope="smart">
+              <div class="choice-main">
+                <strong>🧠 Repaso Inteligente (15 preguntas)</strong>
+                <span>Repetición espaciada: fallos + vencidas + nuevas</span>
+              </div>
+              <span class="choice-badge badge-indigo">SRS</span>
+            </button>
+
             <button class="choice-card" data-practice-scope="all">
               <div class="choice-main">
-                <strong>Todas las preguntas (300)</strong>
+                <strong>📚 Todas las preguntas (300)</strong>
                 <span>Banco completo del Manual CCSE 2027</span>
               </div>
               <span class="choice-badge">300</span>
@@ -167,7 +232,7 @@
 
             <button class="choice-card" data-practice-scope="unmastered">
               <div class="choice-main">
-                <strong>Pendientes / No dominadas</strong>
+                <strong>⏳ Pendientes / No dominadas</strong>
                 <span>Solo las que aún no has acertado</span>
               </div>
               <span class="choice-badge" id="badge-unmastered">300</span>
@@ -175,10 +240,18 @@
 
             <button class="choice-card" data-practice-scope="failed" id="choice-failed">
               <div class="choice-main">
-                <strong>Solo preguntas falladas</strong>
+                <strong>❌ Solo preguntas falladas</strong>
                 <span>Concéntrate en tus errores recientes</span>
               </div>
               <span class="choice-badge badge-danger" id="badge-failed">0</span>
+            </button>
+
+            <button class="choice-card" data-practice-scope="starred" id="choice-starred">
+              <div class="choice-main">
+                <strong>⭐ Preguntas favoritas</strong>
+                <span>Las preguntas que marcaste con estrella</span>
+              </div>
+              <span class="choice-badge badge-gold" id="badge-starred">0</span>
             </button>
           </div>
         </div>
@@ -190,18 +263,17 @@
       </main>
     </section>
 
-    <!-- ==================== EXAM SETUP VIEW ==================== -->
-    <section id="view-exam-setup" class="view" aria-label="Configurar simulacro de examen">
+    <!-- ==================== TAB 3: EXAMEN ==================== -->
+    <section id="view-exam-setup" class="view has-tabbar" aria-label="Simulador de examen">
       <header class="top-bar">
-        <button class="icon-btn back-home" aria-label="Volver al inicio">←</button>
         <div class="top-bar-title">
           <h2>Simulador Oficial</h2>
-          <span class="top-bar-sub">Condiciones oficiales CCSE 2027</span>
+          <span class="top-bar-sub">Condiciones exactas CCSE 2027</span>
         </div>
-        <div class="top-bar-spacer"></div>
+        <button class="icon-btn open-settings-btn" aria-label="Ajustes">⚙️</button>
       </header>
 
-      <main class="setup-main">
+      <main class="page-main">
         <div class="exam-spec-card">
           <div class="spec-row">
             <div class="spec-item">
@@ -218,7 +290,7 @@
             </div>
           </div>
           <div class="spec-breakdown">
-            <p class="spec-breakdown-title">Distribución oficial aleatoria por tareas:</p>
+            <p class="spec-breakdown-title">Distribución oficial aleatoria por tareas (sin penalizar fallos):</p>
             <div class="spec-chips">
               <span>T1: 10 preg.</span>
               <span>T2: 3 (V/F)</span>
@@ -230,29 +302,84 @@
         </div>
 
         <div class="setup-block">
-          <label class="setup-label">Corrección durante el simulacro</label>
+          <label class="setup-label">Tipo de simulacro</label>
           <div class="toggle-cards">
             <button id="exam-feedback-instant" class="toggle-card active" data-feedback="instant">
               <div class="toggle-card-head">
-                <strong>✅ Al instante (recomendado)</strong>
+                <strong>✅ Corrección al instante</strong>
                 <span class="radio-dot"></span>
               </div>
-              <p>Al elegir una opción te muestra enseguida si está bien o mal y pulsas «Continuar».</p>
+              <p>Al responder te dice al momento si acertaste, muestra la explicación oficial y avanzas con «Continuar».</p>
             </button>
 
             <button id="exam-feedback-end" class="toggle-card" data-feedback="end">
               <div class="toggle-card-head">
-                <strong>📝 Modo examen real (al final)</strong>
+                <strong>📝 Examen real (hoja 1–25 y nota al final)</strong>
                 <span class="radio-dot"></span>
               </div>
-              <p>No muestra corrección hasta entregar las 25 preguntas, exactamente como el día de la prueba.</p>
+              <p>Como el examen en papel: salta preguntas, marca dudas 🚩, vuelve atrás y recibe el APTO/NO APTO al entregar.</p>
             </button>
           </div>
         </div>
 
         <button id="btn-start-exam" class="btn btn-primary btn-lg btn-block">
-          Comenzar Simulacro Oficial →
+          ⏱️ Comenzar Simulacro Oficial →
         </button>
+
+        <!-- Exam History -->
+        <section id="history-section" class="card-section hidden">
+          <div class="section-header">
+            <h3>Historial de simulacros</h3>
+            <button id="btn-clear-history" class="text-link">Borrar</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+      </main>
+    </section>
+
+    <!-- ==================== TAB 4: GUÍA Y BUSCADOR ==================== -->
+    <section id="view-guide" class="view has-tabbar" aria-label="Guía y buscador">
+      <header class="top-bar">
+        <div class="top-bar-title">
+          <h2>Guía y Buscador</h2>
+          <span class="top-bar-sub">Consulta las 300 preguntas y chuletas</span>
+        </div>
+        <button class="icon-btn open-settings-btn" aria-label="Ajustes">⚙️</button>
+      </header>
+
+      <main class="page-main">
+        <div class="segmented" role="group" aria-label="Sección de guía">
+          <button id="guide-tab-search" class="seg-btn active" data-guide-tab="search">🔍 Buscador (300)</button>
+          <button id="guide-tab-cheats" class="seg-btn" data-guide-tab="cheats">📋 Chuletas 2027</button>
+        </div>
+
+        <!-- Search Pane -->
+        <div id="guide-pane-search" class="guide-pane">
+          <div class="search-box-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input id="search-input" type="search" class="search-input" placeholder="Buscar: rey, Constitución, IVA, río, 016..." autocomplete="off" />
+            <button id="btn-clear-search" class="search-clear hidden" aria-label="Limpiar búsqueda">✕</button>
+          </div>
+
+          <div class="chip-scroll" id="search-filters">
+            <button class="f-pill active" data-sfilter="all">Todas</button>
+            <button class="f-pill" data-sfilter="1">T1</button>
+            <button class="f-pill" data-sfilter="2">T2</button>
+            <button class="f-pill" data-sfilter="3">T3</button>
+            <button class="f-pill" data-sfilter="4">T4</button>
+            <button class="f-pill" data-sfilter="5">T5</button>
+            <button class="f-pill" data-sfilter="starred">⭐ Favoritas</button>
+            <button class="f-pill" data-sfilter="failed">❌ Falladas</button>
+          </div>
+
+          <div id="search-count" class="muted small-txt">Mostrando 300 preguntas</div>
+          <div id="search-results" class="search-results"></div>
+        </div>
+
+        <!-- Cheatsheets Pane -->
+        <div id="guide-pane-cheats" class="guide-pane hidden">
+          <div id="cheatsheets-list" class="cheatsheets-list"></div>
+        </div>
       </main>
     </section>
 
@@ -266,7 +393,10 @@
             <strong id="quiz-counter">1 / 300</strong>
           </div>
           <div class="timers-wrap">
-            <div id="quiz-timer" class="timer-pill" title="Tiempo transcurrido o restante">
+            <button id="btn-open-sheet" class="sheet-trigger hidden" title="Hoja de respuestas 1-25">
+              📋 <span id="sheet-answered-count">0/25</span>
+            </button>
+            <div id="quiz-timer" class="timer-pill" title="Tiempo">
               <span class="timer-icon">⏱</span>
               <span id="timer-main">00:00</span>
             </div>
@@ -279,10 +409,17 @@
       </header>
 
       <main class="quiz-main">
-        <div class="question-badges">
-          <span id="q-tarea-badge" class="q-badge">Tarea 1</span>
-          <span id="q-id-badge" class="q-id">#1001</span>
-          <span id="q-score-live" class="q-live-score">✓ 0 · ✗ 0</span>
+        <div class="question-toolbar">
+          <div class="question-badges">
+            <span id="q-tarea-badge" class="q-badge">Tarea 1</span>
+            <span id="q-id-badge" class="q-id">#1001</span>
+            <span id="q-score-live" class="q-live-score">✓ 0 · ✗ 0</span>
+          </div>
+          <div class="q-tools">
+            <button id="btn-speak-q" class="tool-btn" aria-label="Escuchar pregunta" title="Escuchar en voz alta">🔊</button>
+            <button id="btn-star-q" class="tool-btn" aria-label="Guardar en favoritas" title="Favorita">☆</button>
+            <button id="btn-flag-q" class="tool-btn hidden" aria-label="Marcar para revisar" title="Marcar duda">🚩</button>
+          </div>
         </div>
 
         <article class="question-card">
@@ -292,18 +429,95 @@
         <div id="options-list" class="options-list" role="radiogroup" aria-label="Opciones de respuesta"></div>
 
         <div id="feedback-box" class="feedback-box hidden" aria-live="polite">
-          <div class="feedback-icon" id="feedback-icon">✓</div>
-          <div class="feedback-content">
-            <strong id="feedback-title">¡Correcto!</strong>
-            <p id="feedback-detail"></p>
+          <div class="feedback-head-row">
+            <div class="feedback-icon" id="feedback-icon">✓</div>
+            <div class="feedback-content">
+              <strong id="feedback-title">¡Correcto!</strong>
+              <p id="feedback-detail"></p>
+            </div>
+          </div>
+          <div id="feedback-explanation" class="feedback-explanation hidden">
+            <span class="exp-label">💡 Explicación del Manual CCSE 2027</span>
+            <p id="feedback-explanation-text"></p>
           </div>
         </div>
       </main>
 
       <footer class="quiz-footer">
-        <button id="btn-next" class="btn btn-primary btn-lg btn-block" disabled>
-          Continuar →
-        </button>
+        <!-- Standard single continue button (practice & instant exam) -->
+        <div id="footer-instant" class="footer-row">
+          <button id="btn-next" class="btn btn-primary btn-lg btn-block" disabled>
+            Continuar →
+          </button>
+        </div>
+
+        <!-- Strict exam navigation row -->
+        <div id="footer-strict" class="footer-strict hidden">
+          <button id="btn-prev-strict" class="btn btn-outline">← Ant.</button>
+          <button id="btn-sheet-strict" class="btn btn-outline">📋 1–25</button>
+          <button id="btn-next-strict" class="btn btn-primary">Sig. →</button>
+          <button id="btn-finish-strict" class="btn btn-secondary hidden">Entregar ✓</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== FLASHCARDS VIEW ==================== -->
+    <section id="view-flashcards" class="view" aria-label="Flashcards">
+      <header class="quiz-header">
+        <div class="quiz-top-row">
+          <button id="btn-exit-fc" class="icon-btn" aria-label="Salir">✕</button>
+          <div class="quiz-meta">
+            <span id="fc-mode-label" class="quiz-mode-label">Flashcards</span>
+            <strong id="fc-counter">1 / 30</strong>
+          </div>
+          <div class="q-tools">
+            <button id="btn-fc-speak" class="tool-btn" aria-label="Escuchar">🔊</button>
+            <button id="btn-fc-star" class="tool-btn" aria-label="Favorita">☆</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="fc-progress-bar" class="progress-fill"></div>
+        </div>
+      </header>
+
+      <main class="fc-main">
+        <div class="fc-scene">
+          <div id="fc-card" class="fc-card" role="button" tabindex="0" aria-label="Voltear tarjeta">
+            <div class="fc-face fc-front">
+              <div class="fc-face-top">
+                <span id="fc-tarea-badge" class="q-badge">Tarea 1</span>
+                <span id="fc-id-badge" class="q-id">#1001</span>
+              </div>
+              <div class="fc-face-body">
+                <h2 id="fc-question" class="fc-q-text">...</h2>
+                <ul id="fc-options-preview" class="fc-options-preview"></ul>
+              </div>
+              <div class="fc-tap-hint">👆 Toca la tarjeta para ver la respuesta</div>
+            </div>
+
+            <div class="fc-face fc-back">
+              <div class="fc-face-top">
+                <span class="pill pill-success">✓ Respuesta oficial</span>
+                <span id="fc-id-badge-back" class="q-id">#1001</span>
+              </div>
+              <div class="fc-face-body">
+                <div id="fc-answer" class="fc-answer-text">...</div>
+                <div class="fc-exp-box">
+                  <span class="exp-label">💡 Explicación del Manual 2027</span>
+                  <p id="fc-explanation">...</p>
+                </div>
+              </div>
+              <div class="fc-tap-hint">👆 Toca para volver a la pregunta</div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="quiz-footer">
+        <div class="fc-actions">
+          <button id="btn-fc-again" class="btn btn-danger-soft btn-lg">🔁 Repasar luego</button>
+          <button id="btn-fc-know" class="btn btn-success btn-lg">✅ Ya me la sé</button>
+        </div>
       </footer>
     </section>
 
@@ -322,7 +536,7 @@
         <div id="verdict-card" class="verdict-card">
           <div id="verdict-badge" class="verdict-badge">APTO</div>
           <div id="verdict-score" class="verdict-score">20 / 25</div>
-          <p id="verdict-subtitle" class="verdict-subtitle">80% de aciertos · ¡Superaste el mínimo oficial de 15/25!</p>
+          <p id="verdict-subtitle" class="verdict-subtitle">80% de aciertos</p>
 
           <div class="verdict-metrics">
             <div class="v-metric">
@@ -335,22 +549,20 @@
             </div>
             <div class="v-metric">
               <span class="v-metric-val" id="res-time">12:34</span>
-              <span class="v-metric-lbl">Tiempo total</span>
+              <span class="v-metric-lbl">Tiempo</span>
             </div>
             <div class="v-metric">
               <span class="v-metric-val" id="res-avg">30s</span>
-              <span class="v-metric-lbl">Por pregunta</span>
+              <span class="v-metric-lbl">Promedio</span>
             </div>
           </div>
         </div>
 
-        <!-- Breakdown by Tarea -->
         <section id="res-tarea-section" class="card-section">
           <h3>Desglose por tareas</h3>
           <div id="res-tarea-breakdown" class="tarea-breakdown"></div>
         </section>
 
-        <!-- Primary Actions -->
         <div class="results-actions">
           <button id="btn-retry-missed" class="btn btn-secondary btn-block hidden">
             🔁 Practicar solo las falladas (<span id="missed-count">0</span>)
@@ -363,10 +575,9 @@
           </button>
         </div>
 
-        <!-- Review answers list -->
         <section class="card-section">
           <div class="section-header">
-            <h3>Revisión de respuestas</h3>
+            <h3>Revisión con explicaciones</h3>
             <div class="filter-pills">
               <button id="rev-filter-wrong" class="f-pill active">Fallos</button>
               <button id="rev-filter-all" class="f-pill">Todas</button>
@@ -376,6 +587,144 @@
         </section>
       </main>
     </section>
+
+    <!-- ==================== BOTTOM TAB BAR ==================== -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación principal">
+      <button class="tab-btn active" data-tab="view-home">
+        <span class="tab-icon">🏠</span>
+        <span class="tab-lbl">Inicio</span>
+      </button>
+      <button class="tab-btn" data-tab="view-study">
+        <span class="tab-icon">📚</span>
+        <span class="tab-lbl">Estudio</span>
+      </button>
+      <button class="tab-btn" data-tab="view-exam-setup">
+        <span class="tab-icon">⏱️</span>
+        <span class="tab-lbl">Examen</span>
+      </button>
+      <button class="tab-btn" data-tab="view-guide">
+        <span class="tab-icon">📖</span>
+        <span class="tab-lbl">Guía</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== EXAM SHEET 1-25 MODAL ==================== -->
+  <div id="modal-sheet" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-sheet-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-sheet-title">Hoja de respuestas (1–25)</h3>
+          <span id="sheet-summary" class="muted small-txt">Respondidas: 0 · En blanco: 25 · Dudas: 0</span>
+        </div>
+        <button id="btn-close-sheet" class="icon-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="sheet-grid" class="sheet-grid"></div>
+      <div class="sheet-legend">
+        <span><i class="dot dot-ans"></i> Respondida</span>
+        <span><i class="dot dot-blank"></i> Sin responder</span>
+        <span><i class="dot dot-flag"></i> Duda 🚩</span>
+      </div>
+      <button id="btn-sheet-submit" class="btn btn-primary btn-block" style="margin-top:14px;">
+        Finalizar y corregir examen
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS & BACKUP MODAL ==================== -->
+  <div id="modal-settings" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="modal-settings-title">⚙️ Ajustes y Plan de Estudio</h3>
+        <button id="btn-close-settings" class="icon-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="setting-row">
+          <div>
+            <strong>Modo oscuro</strong>
+            <span class="muted small-txt">Más cómodo para estudiar de noche</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="set-dark-mode" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Sonidos de acierto / fallo</strong>
+            <span class="muted small-txt">Tonos sutiles al responder</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="set-sound" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Vibración táctil (móvil)</strong>
+            <span class="muted small-txt">Feedback suave al elegir opción</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="set-haptics" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Auto-lectura en voz alta 🔊</strong>
+            <span class="muted small-txt">Lee automáticamente cada pregunta</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="set-autoread" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-field">
+          <label for="set-exam-date"><strong>📅 Fecha de tu examen CCSE</strong></label>
+          <input type="date" id="set-exam-date" class="text-input" />
+        </div>
+
+        <div class="setting-field">
+          <label for="set-daily-goal"><strong>🎯 Meta diaria de preguntas</strong></label>
+          <select id="set-daily-goal" class="text-input">
+            <option value="10">10 preguntas / día (suave)</option>
+            <option value="20">20 preguntas / día (recomendado)</option>
+            <option value="30">30 preguntas / día (intensivo)</option>
+            <option value="50">50 preguntas / día (maratón)</option>
+          </select>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-field">
+          <strong>💾 Copia de seguridad de progreso</strong>
+          <span class="muted small-txt">Exporta tu progreso para pasarlo a otro móvil o navegador.</span>
+          <div class="backup-actions">
+            <button id="btn-export-backup" class="btn btn-outline btn-sm">📤 Copiar código</button>
+            <button id="btn-import-backup" class="btn btn-outline btn-sm">📥 Restaurar código</button>
+          </div>
+          <div id="backup-import-box" class="hidden" style="margin-top:8px;">
+            <textarea id="backup-textarea" class="text-input" rows="3" placeholder="Pega aquí tu código de respaldo..."></textarea>
+            <button id="btn-apply-backup" class="btn btn-primary btn-sm btn-block" style="margin-top:6px;">Aplicar respaldo</button>
+          </div>
+          <p id="backup-msg" class="muted small-txt hidden"></p>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <button id="btn-reset-progress" class="btn btn-outline btn-block danger-text">
+          🗑️ Reiniciar todo el progreso
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== INSTALL HELP MODAL ==================== -->
@@ -392,16 +741,15 @@
           <ol>
             <li>Pulsa el botón <strong>«Instalar»</strong> si aparece arriba, o toca el menú <strong>⋮</strong> (arriba a la derecha).</li>
             <li>Selecciona <strong>«Añadir a pantalla de inicio»</strong> o <strong>«Instalar aplicación»</strong>.</li>
-            <li>Confirma y ya tendrás el icono como una app nativa que funciona sin internet.</li>
+            <li>Confirma y ya tendrás el icono como app nativa sin internet.</li>
           </ol>
         </div>
         <div class="install-step-group">
           <h4>🍎 En iPhone / iPad (Safari)</h4>
           <ol>
             <li>Abre esta página en <strong>Safari</strong>.</li>
-            <li>Toca el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba, abajo en el centro).</li>
-            <li>Baja y toca <strong>«Añadir a pantalla de inicio»</strong>.</li>
-            <li>Pulsa <strong>«Añadir»</strong> arriba a la derecha.</li>
+            <li>Toca el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba, abajo en el centro).</li>
+            <li>Baja y toca <strong>«Añadir a pantalla de inicio»</strong> y luego <strong>«Añadir»</strong>.</li>
           </ol>
         </div>
       </div>
@@ -412,8 +760,8 @@
   <div id="modal-confirm" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
     <div class="modal-backdrop"></div>
     <div class="modal-sheet modal-compact">
-      <h3 id="modal-confirm-title">¿Salir ahora?</h3>
-      <p id="modal-confirm-msg" class="muted">Tu progreso se guardará automáticamente.</p>
+      <h3 id="modal-confirm-title">¿Confirmar?</h3>
+      <p id="modal-confirm-msg" class="muted"></p>
       <div class="modal-actions">
         <button id="btn-confirm-cancel" class="btn btn-outline">Cancelar</button>
         <button id="btn-confirm-ok" class="btn btn-primary">Confirmar</button>
